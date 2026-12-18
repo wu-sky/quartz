@@ -187,9 +187,8 @@ public class QuartzSchedulerThread extends Thread {
 
     /**
      * <p>
-     * Signals the main processing loop that a change in scheduling has been
-     * made - in order to interrupt any sleeping that may be occurring while
-     * waiting for the fire time to arrive.
+     * Signals the main processing loop that a change in scheduling has been  made -
+     * in order to interrupt any sleeping that may be occurring while  waiting for the fire time to arrive.
      * </p>
      *
      * @param candidateNewNextFireTime the time (in millis) when the newly scheduled trigger
@@ -432,10 +431,8 @@ public class QuartzSchedulerThread extends Thread {
         catch (Exception ignored) { delay = 100; }            // we're trying to be useful in case of error states, not cause additional errors..
 
         // sanity check per getAcquireRetryDelay specification
-        if (delay < MIN_DELAY)
-            delay = MIN_DELAY;
-        if (delay > MAX_DELAY)
-            delay = MAX_DELAY;
+        if (delay < MIN_DELAY) {delay = MIN_DELAY; }
+        if (delay > MAX_DELAY) {delay = MAX_DELAY; }
 
         return delay;
     }
@@ -484,9 +481,7 @@ public class QuartzSchedulerThread extends Thread {
                 if (diff < (qsRsrcs.getJobStore().supportsPersistence() ? 70L : 7L))
                     earlier = false;
             }
-
             if (clearSignal) { clearSignaledSchedulingChange(); }
-
             return earlier;
         }
     }

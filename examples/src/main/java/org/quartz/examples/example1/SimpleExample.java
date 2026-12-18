@@ -25,6 +25,7 @@ import org.quartz.JobDetail;
 import org.quartz.Scheduler;
 import org.quartz.SchedulerFactory;
 import org.quartz.Trigger;
+import org.quartz.impl.StdScheduler;
 import org.quartz.impl.StdSchedulerFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,8 +33,7 @@ import org.slf4j.LoggerFactory;
 import java.util.Date;
 
 /**
- * This Example will demonstrate how to start and shutdown the Quartz scheduler and how to schedule a job to run in
- * Quartz.
+ * This Example will demonstrate how to start and shutdown the Quartz scheduler and how to schedule a job to run in Quartz.
  *
  * @author Bill Kratzer
  */
@@ -42,23 +42,23 @@ public class SimpleExample {
     public void run( ) throws Exception {
         Logger log = LoggerFactory.getLogger(SimpleExample.class);
         log.info("------- Initializing ----------------------");
-        SchedulerFactory sf    = new StdSchedulerFactory();   // First we must get a reference to a scheduler
-        Scheduler        sched = sf.getScheduler();
+        SchedulerFactory stdSchedulerFactory = new StdSchedulerFactory();   // First we must get a reference to a scheduler
+        StdScheduler     scheduler           = (StdScheduler) stdSchedulerFactory.getScheduler();
         log.info("------- Initialization Complete -----------");
         Date runTime = evenMinuteDate(new Date());   // computer a time that is on the next round minute
         log.info("------- Scheduling Job  -------------------");
         JobDetail job     = newJob(HelloJob.class).withIdentity("job1" , "group1").build(); // define the job and tie  it to our HelloJob class
         Trigger   trigger = newTrigger().withIdentity("trigger1" , "group1").startAt(runTime).build(); // Trigger the job to run on the next round minute
-        sched.scheduleJob(job , trigger); // Tell quartz to schedule the job using our trigger
+        scheduler.scheduleJob(job , trigger); // Tell quartz to schedule the job using our trigger
         log.info(job.getKey() + " will run at: " + runTime);
-        sched.start();   // Start up the scheduler (nothing can actually run until the  scheduler has been started)
+        scheduler.start();   // Start up the scheduler (nothing can actually run until the  scheduler has been started)
         log.info("------- Started Scheduler -----------------");
         // wait long enough so that the scheduler as an opportunity to  run the job!
         log.info("------- Waiting 65 seconds... -------------");
         try {Thread.sleep(65L * 1000L);}       // executing...  wait 65 seconds to show job
         catch (Exception e) {log.error(e.getMessage(),e);}
         log.info("------- Shutting Down ---------------------");
-        sched.shutdown(true); // shut down the scheduler
+        scheduler.shutdown(true);                                   // shut down the scheduler
         log.info("------- Shutdown Complete -----------------");
     }
 

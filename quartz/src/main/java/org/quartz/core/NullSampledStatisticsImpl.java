@@ -13,7 +13,5 @@ public class NullSampledStatisticsImpl implements SampledStatistics {
         return 0;
     }
 
-    public void shutdown() {
-        // nothing to do
-    }
+    public void shutdown() { }
 }

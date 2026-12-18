@@ -109,13 +109,13 @@ import java.util.Properties;
  * to primitive Java types (int, long, float, double, boolean, and String) are
  * performed before calling the property's setter method.
  * </p>
- * 
+ *
  * <p>
  * One property can reference another property's value by specifying a value
  * following the convention of "$@other.property.name", for example, to reference
  * the scheduler's instance name as the value for some other property, you
  * would use "$@org.quartz.scheduler.instanceName".
- * </p> 
+ * </p>
  *
  * @author James House
  * @author Anthony Eden
@@ -155,7 +155,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
     public static final String PROP_SCHED_JMX_PROXY = "org.quartz.scheduler.jmx.proxy";
 
     public static final String PROP_SCHED_JMX_PROXY_CLASS = "org.quartz.scheduler.jmx.proxy.class";
-    
+
     public static final String PROP_SCHED_RMI_EXPORT = "org.quartz.scheduler.rmi.export";
 
     public static final String PROP_SCHED_RMI_PROXY = "org.quartz.scheduler.rmi.proxy";
@@ -283,7 +283,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
     public static final String PROP_THREAD_EXECUTOR_CLASS = "org.quartz.threadExecutor.class";
 
     public static final String SYSTEM_PROPERTY_AS_INSTANCE_ID = "SYS_PROP";
-    
+
     public static final String MANAGEMENT_REST_SERVICE_ENABLED = "org.quartz.managementRESTService.enabled";
 
     public static final String MANAGEMENT_REST_SERVICE_HOST_PORT = "org.quartz.managementRESTService.bind";
@@ -318,11 +318,8 @@ public class StdSchedulerFactory implements SchedulerFactory {
      * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      */
 
-    /**
-     * Create an uninitialized StdSchedulerFactory.
-     */
-    public StdSchedulerFactory() {
-    }
+    /**  Create an uninitialized StdSchedulerFactory. */
+    public StdSchedulerFactory() { }
 
     /**
      * Create a StdSchedulerFactory that has been initialized via
@@ -500,7 +497,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
         }
 
         if (sysProps != null) {
-            // Use the propertyNames to iterate to avoid 
+            // Use the propertyNames to iterate to avoid
             // a possible ConcurrentModificationException
             Enumeration<?> en = sysProps.propertyNames();
             while (en.hasMoreElements()) {
@@ -659,7 +656,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
         }
         else if (schedInstId.equals(SYSTEM_PROPERTY_AS_INSTANCE_ID)) {
             autoId = true;
-            instanceIdGeneratorClass = 
+            instanceIdGeneratorClass =
                     "org.quartz.simpl.SystemPropertyInstanceIdGenerator";
         }
 
@@ -683,7 +680,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
         if(idleWaitTime > -1 && idleWaitTime < 1000) {
             throw new SchedulerException("org.quartz.scheduler.idleWaitTime of less than 1000ms is not legal.");
         }
-        
+
         dbFailureRetry = cfg.getLongProperty(PROP_SCHED_DB_FAILURE_RETRY_INTERVAL, dbFailureRetry);
         if (dbFailureRetry < 0) {
             throw new SchedulerException(PROP_SCHED_DB_FAILURE_RETRY_INTERVAL + " of less than 0 ms is not legal.");
@@ -703,7 +700,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
 
         boolean jmxExport = cfg.getBooleanProperty(PROP_SCHED_JMX_EXPORT);
         String jmxObjectName = cfg.getStringProperty(PROP_SCHED_JMX_OBJECT_NAME);
-        
+
         boolean jmxProxy = cfg.getBooleanProperty(PROP_SCHED_JMX_PROXY);
         String jmxProxyClass = cfg.getStringProperty(PROP_SCHED_JMX_PROXY_CLASS);
 
@@ -720,7 +717,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
         if (jmxProxy && rmiProxy) {
             throw new SchedulerConfigException("Cannot proxy both RMI and JMX.");
         }
-        
+
         boolean managementRESTServiceEnabled = cfg.getBooleanProperty(MANAGEMENT_REST_SERVICE_ENABLED, false);
         String managementRESTServiceHostAndPort = cfg.getStringProperty(MANAGEMENT_REST_SERVICE_HOST_PORT, "0.0.0.0:9889");
 
@@ -798,7 +795,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
             return jmxScheduler;
         }
 
-        
+
         JobFactory jobFactory = null;
         if(jobFactoryClass != null) {
             try {
@@ -1136,11 +1133,11 @@ public class StdSchedulerFactory implements SchedulerFactory {
             }
             try {
                 Method nameSetter = null;
-                try { 
+                try {
                     nameSetter = listener.getClass().getMethod("setName", strArg);
                 }
-                catch(NoSuchMethodException ignore) { 
-                    /* do nothing */ 
+                catch(NoSuchMethodException ignore) {
+                    /* do nothing */
                 }
                 if(nameSetter != null) {
                     nameSetter.invoke(listener, new Object[] {jobListenerNames[i] } );
@@ -1184,7 +1181,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
             }
             try {
                 Method nameSetter = null;
-                try { 
+                try {
                     nameSetter = listener.getClass().getMethod("setName", strArg);
                 }
                 catch(NoSuchMethodException ignore) { /* do nothing */ }
@@ -1233,20 +1230,20 @@ public class StdSchedulerFactory implements SchedulerFactory {
         // Fire everything up
         // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         try {
-                
-    
+
+
             JobRunShellFactory jrsf; // Create correct run-shell factory...
-    
+
             if (userTXLocation != null) {
                 UserTransactionHelper.setUserTxLocation(userTXLocation);
             }
-    
+
             if (wrapJobInTx) {
                 jrsf = new JTAJobRunShellFactory();
             } else {
                 jrsf = new JTAAnnotationAwareJobRunShellFactory();
             }
-    
+
             if (autoId) {
                 try {
                   schedInstId = DEFAULT_INSTANCE_ID;
@@ -1278,16 +1275,16 @@ public class StdSchedulerFactory implements SchedulerFactory {
                     jmxExport = true;
                 }
             }
-            
+
             if (js instanceof JobStoreSupport) {
                 JobStoreSupport jjs = (JobStoreSupport)js;
                 jjs.setDbRetryInterval(dbFailureRetry);
                 if(threadsInheritInitializersClassLoader)
                     jjs.setThreadsInheritInitializersClassLoadContext(threadsInheritInitializersClassLoader);
-                
+
                 jjs.setThreadExecutor(threadExecutor);
             }
-    
+
             QuartzSchedulerResources rsrcs = new QuartzSchedulerResources();
             rsrcs.setName(schedName);
             rsrcs.setThreadName(threadName);
@@ -1315,7 +1312,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
                 managementRESTServiceConfiguration.setEnabled(managementRESTServiceEnabled);
                 rsrcs.setManagementRESTServiceConfiguration(managementRESTServiceConfiguration);
             }
-    
+
             if (rmiExport) {
                 rsrcs.setRMIRegistryHost(rmiHost);
                 rsrcs.setRMIRegistryPort(rmiPort);
@@ -1323,7 +1320,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
                 rsrcs.setRMICreateRegistryStrategy(rmiCreateRegistry);
                 rsrcs.setRMIBindName(rmiBindName);
             }
-    
+
             SchedulerDetailsSetter.setDetails(tp, schedName, schedInstId);
 
             rsrcs.setThreadExecutor(threadExecutor);
@@ -1336,30 +1333,30 @@ public class StdSchedulerFactory implements SchedulerFactory {
             }
             tp.initialize();
             tpInited = true;
-    
+
             rsrcs.setJobStore(js);
-    
+
             // add plugins
             for (SchedulerPlugin plugin : plugins) {
                 rsrcs.addSchedulerPlugin(plugin);
             }
-    
+
             qs = new QuartzScheduler(rsrcs, idleWaitTime, dbFailureRetry);
             qsInited = true;
-    
+
             // Create Scheduler ref...
             Scheduler scheduler = instantiate(rsrcs, qs);
-    
+
             // set job factory if specified
             if(jobFactory != null) {
                 qs.setJobFactory(jobFactory);
             }
-    
+
             // Initialize plugins now that we have a Scheduler instance.
             for (int i = 0; i < plugins.length; i++) {
                 plugins[i].initialize(pluginNames[i], scheduler, loadHelper);
             }
-    
+
             // add listeners
             for (JobListener jobListener : jobListeners) {
                 qs.getListenerManager().addJobListener(jobListener, EverythingMatcher.allJobs());
@@ -1367,35 +1364,35 @@ public class StdSchedulerFactory implements SchedulerFactory {
             for (TriggerListener triggerListener : triggerListeners) {
                 qs.getListenerManager().addTriggerListener(triggerListener, EverythingMatcher.allTriggers());
             }
-    
+
             // set scheduler context data...
             for(Object key: schedCtxProps.keySet()) {
-                String val = schedCtxProps.getProperty((String) key);    
+                String val = schedCtxProps.getProperty((String) key);
                 scheduler.getContext().put((String)key, val);
             }
-    
+
             // fire up job store, and runshell factory
-    
+
             js.setInstanceId(schedInstId);
             js.setInstanceName(schedName);
             js.setThreadPoolSize(tp.getPoolSize());
             js.initialize(loadHelper, qs.getSchedulerSignaler());
 
             jrsf.initialize(scheduler);
-            
+
             qs.initialize();
 
             getLog().info("Quartz scheduler '{}' initialized from {}", scheduler.getSchedulerName(), propSrc);
 
             getLog().info("Quartz scheduler version: {}", qs.getVersion());
-    
+
             // prevents the repository from being garbage collected
             qs.addNoGCObject(schedRep);
             // prevents the db manager from being garbage collected
             if (dbMgr != null) {
                 qs.addNoGCObject(dbMgr);
             }
-    
+
             schedRep.bind(scheduler);
             return scheduler;
         }
@@ -1491,7 +1488,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
                     throw new NoSuchMethodException(
                         "No 1-argument setter for property '" + name + "'");
                 }
-                
+
                 // does the property value reference another property's value? If so, swap to look at its value
                 PropertiesParser refProps = pp;
                 String refName = pp.getStringProperty(name);
@@ -1501,7 +1498,7 @@ public class StdSchedulerFactory implements SchedulerFactory {
                 }
                 else
                     refName = name;
-                
+
                 if (params[0].equals(int.class)) {
                     setMeth.invoke(obj, new Object[]{refProps.getIntProperty(refName)});
                 } else if (params[0].equals(long.class)) {
